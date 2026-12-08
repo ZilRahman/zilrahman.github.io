@@ -87,33 +87,27 @@
         <h1 class="doc-title">AMA — Membership Servicing Rebuild</h1>
         <p class="doc-subtitle">Case study · Alberta Motor Association · 2022–Present</p>
         <p class="case-lead">
-          AMA agents service memberships all day: creating them, changing coverage, transferring, cancelling, reinstating. That work was spread across fragmented legacy systems. I rebuilt core servicing flows into one guided experience, and built the features that let staff act on both new and migrated records safely, while years of historical data were moved into the new platform.
+          I rebuilt core membership servicing flows in AMA's Omni-POS across the React UI, APIs, and event workflows. Staff can enroll, change coverage, cancel, and reinstate memberships using both new and migrated records.
         </p>
-        <p class="case-lead">
-          This case study focuses on membership servicing: staff workflows, migrated-record compatibility, and the reliability layer behind enrollment, coverage changes, cancellations, and reinstatements.
-        </p>
-        <p class="case-stats">customer + membership domains · 5 servicing flows · ~6K household sales/month</p>
+        <p class="case-stats">React · serverless workflows · migration compatibility</p>
       </section>
 
       <section>
         <h2 class="doc-section-title">The problem</h2>
         <p class="doc-p">
-          Servicing a membership meant jumping between separate customer, membership, and billing systems and leaning on legacy identifiers. The records themselves lived in an older platform. So the rebuild had a hard constraint: it had to keep working while those records were still being moved over, without losing history or breaking continuity for staff mid-migration.
+          Staff worked across separate customer, membership, and billing systems. The replacement had to support daily servicing while historical records were migrated, preserving membership history and lookup by legacy identifiers.
         </p>
       </section>
 
       <section>
-        <h2 class="doc-section-title">What I built</h2>
-        <p class="doc-p">
-          My work covered the UI, APIs, data model, event workflows, and reliability handling.
-        </p>
+        <h2 class="doc-section-title">My contribution</h2>
         <ul class="doc-list">
           <li class="doc-list-item">Enrollment and checkout, including payment-provider integration and transaction confirmation.</li>
           <li class="doc-list-item">Cancellation and refund flows with invoice previews, so staff see the financial outcome before committing a change.</li>
           <li class="doc-list-item">Coverage-change flows with household context, associate members, and prorated pricing.</li>
-          <li class="doc-list-item">Much of the reinstatement experience: multiple paths, previous-membership validation, billing, and fulfilment.</li>
-          <li class="doc-list-item">The reliability layer beneath all of it: an event-driven workflow with validation, idempotency, retries, duplicate suppression, and a failure queue.</li>
-          <li class="doc-list-item">Compatibility for migrated records: lookup by legacy identifiers and preserved membership-number lineage, so old memberships stayed searchable and correct.</li>
+          <li class="doc-list-item">Reinstatement flows covering previous-membership validation, billing, and fulfilment.</li>
+          <li class="doc-list-item">Event-workflow handling: validation, duplicate suppression, retries, and a failure queue.</li>
+          <li class="doc-list-item">Migration compatibility across legacy identifiers, database schemas, migration views, and API contracts.</li>
         </ul>
       </section>
 
@@ -155,23 +149,21 @@
             <text x="360" y="185" text-anchor="middle" fill="#7a5a1e" font-size="12" font-weight="bold">platform</text>
           </svg>
           <figcaption>
-            Historical records are validated, linked, and moved into dedicated customer and membership domains. A unified API gives staff one consistent experience across migrated and newly created memberships, while billing stays synchronized through lifecycle events.
+            The shared migration architecture connects customer and membership domains through a unified API, with billing synchronized by lifecycle events.
           </figcaption>
         </figure>
       </section>
 
       <div class="case-callout">
-        <strong>Why it's built this way.</strong> Rebuilding during a live migration changes how you build. Every operation had to be safe to retry and impossible to double-apply, because the same record might be mid-move. That's why the workflows lean on idempotency, retries, and a failure queue instead of assuming the happy path. And migrated records had to stay first-class, so I built the legacy-lookup and lineage compatibility to match.
+        <strong>One servicing path during migration.</strong> I worked across legacy identifiers, migration views, and API contracts to keep migrated records compatible with the same servicing flows as new records. Staff could continue servicing memberships during the migration.
       </div>
 
       <section>
         <h2 class="doc-section-title">Impact</h2>
         <ul class="doc-list">
-          <li class="doc-list-item">Two domains, customer profiles and household memberships, brought into <strong>one servicing experience</strong>, with billing integrated as a supporting platform.</li>
           <li class="doc-list-item">Staff moved from fragmented legacy workflows to one guided experience with transparent pricing and traceable lifecycle events.</li>
           <li class="doc-list-item">Migrated and newly created records work through the same experience.</li>
-          <li class="doc-list-item">The rebuilt membership flows support a current run rate of roughly <strong>6,000 new household membership sales/month</strong>.</li>
-          <li class="doc-list-item">Scope: work spanned the micro-frontend, serverless backend, database migrations, CI, and infrastructure, with heavy end-to-end coverage.</li>
+          <li class="doc-list-item">The rebuilt flows support roughly <strong>6,000 new household membership sales/month</strong>.</li>
         </ul>
       </section>
 

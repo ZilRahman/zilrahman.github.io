@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zil Rahman | findnaseeb Case Study</title>
-  <meta name="description" content="Case study: findnaseeb, an in-person matchmaking platform for the Muslim community — co-founded and built by Zil Rahman.">
+  <meta name="description" content="Case study: findnaseeb — a team-built event platform, with guest selection, ticket payments, and operational tooling. Zil Rahman, co-founder and software engineer.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -87,9 +87,9 @@
         <h1 class="doc-title">findnaseeb — In-Person Matchmaking</h1>
         <p class="doc-subtitle">Case study · Co-founder · 2026–Present · <a class="retro-link" href="https://findnaseeb.com" target="_blank" rel="noopener">findnaseeb.com</a></p>
         <p class="case-lead">
-          I co-founded findnaseeb, an in-person matchmaking platform for the Muslim community. I built the app, APIs, data model, and the invite workflow we use to decide who gets invited to each event.
+          I co-founded findnaseeb with an engineer and a product/UX designer. My work spans the app, APIs, data model, and invitation tools for in-person matchmaking events.
         </p>
-        <div class="case-stats">200+ members · zero ad spend · 3-city waitlist · human-reviewed invites</div>
+        <div class="case-stats">Next.js · JavaScript · SQLite · 200+ members</div>
       </section>
 
       <section>
@@ -107,43 +107,43 @@
       </section>
 
       <section>
-        <h2 class="doc-section-title">The product bet</h2>
+        <h2 class="doc-section-title">The problem</h2>
         <p class="doc-p">
-          Most matchmaking apps are built around swiping, profiles, and endless browsing. We wanted the opposite: get the right people into the same room. That made the invite list the real product work.
+          Running an event means selecting guests, collecting payments, tracking bookings, and following up with attendees.
         </p>
       </section>
 
       <section>
-        <h2 class="doc-section-title">What I built</h2>
+        <h2 class="doc-section-title">The application</h2>
         <ul class="doc-list">
-          <li class="doc-list-item">A Next.js and TypeScript app with the APIs behind profiles, events, invitations, and attendance.</li>
-          <li class="doc-list-item">The data model for members, event cohorts, attendance history, and safety actions.</li>
-          <li class="doc-list-item">A guest-list draft step that uses profile and event context, then gets reviewed by us before invites go out.</li>
-          <li class="doc-list-item">Admin and safety basics, including manual review points and member blocking.</li>
+          <li class="doc-list-item">Guest selection: admins select members or enter IDs, review recipients, and send bulk invitations.</li>
+          <li class="doc-list-item">Payments: Interac e-Transfer with ticket holds, admin payment confirmation, and refund workflows. Earlier Stripe work included signed webhooks and booking checks.</li>
+          <li class="doc-list-item">Automation: scheduled reminders and post-event follow-ups with send-state tracking.</li>
+          <li class="doc-list-item">Operations: admin tools for bookings, refunds, and event feedback, including saved feedback drafts.</li>
         </ul>
       </section>
 
       <section>
-        <h2 class="doc-section-title">How curation works</h2>
+        <h2 class="doc-section-title">Invitation workflow</h2>
         <figure class="case-figure">
-          <svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg" font-family="Tahoma, sans-serif" role="img" aria-label="Member profiles and event context feed a draft guest list, a person reviews it, and it becomes an in-person event.">
+          <svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg" font-family="Tahoma, sans-serif" role="img" aria-label="Admins select members, review recipients, and send SMS invitations for an event.">
             <defs>
               <marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
                 <path d="M0 0 L6 3 L0 6 z" fill="#7AA6D5"/>
               </marker>
             </defs>
             <rect x="16" y="20" width="164" height="42" rx="4" fill="#E8F0FE" stroke="#7AA6D5"/>
-            <text x="98" y="46" text-anchor="middle" fill="#0054E3" font-size="12" font-weight="bold">Member profiles</text>
+            <text x="98" y="46" text-anchor="middle" fill="#0054E3" font-size="12" font-weight="bold">Members</text>
             <rect x="16" y="88" width="164" height="42" rx="4" fill="#E8F0FE" stroke="#7AA6D5"/>
-            <text x="98" y="107" text-anchor="middle" fill="#0054E3" font-size="11.5" font-weight="bold">Event context</text>
-            <text x="98" y="121" text-anchor="middle" fill="#4a72b8" font-size="9.5">location · new/returning · balance</text>
+            <text x="98" y="107" text-anchor="middle" fill="#0054E3" font-size="11.5" font-weight="bold">Event</text>
+            <text x="98" y="121" text-anchor="middle" fill="#4a72b8" font-size="9.5">date · venue · booking deadline</text>
             <rect x="250" y="54" width="150" height="42" rx="4" fill="#E8F0FE" stroke="#7AA6D5"/>
-            <text x="325" y="80" text-anchor="middle" fill="#0054E3" font-size="12" font-weight="bold">Draft guest list</text>
+            <text x="325" y="80" text-anchor="middle" fill="#0054E3" font-size="12" font-weight="bold">Admin selection</text>
             <rect x="452" y="54" width="130" height="42" rx="4" fill="#FBE7C6" stroke="#D9A94E"/>
-            <text x="517" y="80" text-anchor="middle" fill="#7a5a1e" font-size="12" font-weight="bold">Human review</text>
+            <text x="517" y="80" text-anchor="middle" fill="#7a5a1e" font-size="12" font-weight="bold">Review recipients</text>
             <rect x="618" y="54" width="86" height="42" rx="4" fill="#0054E3"/>
-            <text x="661" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">In-person</text>
-            <text x="661" y="87" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">event</text>
+            <text x="661" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">SMS</text>
+            <text x="661" y="87" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">invitations</text>
             <g stroke="#7AA6D5" stroke-width="1.6" fill="none" marker-end="url(#arr)">
               <path d="M180 41 L250 71"/>
               <path d="M180 109 L250 79"/>
@@ -152,17 +152,17 @@
             </g>
           </svg>
           <figcaption>
-            Profiles and event context feed a draft guest list. A person reviews every list before invites go out.
+            Admins choose recipients and review the list before sending invitations.
           </figcaption>
         </figure>
       </section>
 
       <div class="case-callout">
-        <strong>A tradeoff I'd defend.</strong> We use software to draft, but people still decide. For a small event-based product, quality matters more than fully automated matching, so every guest list is reviewed before invites go out. I also kept the stack deliberately simple: Next.js, TypeScript, and SQLite while we're still learning what events actually need.
+        <strong>Separate payment submission from booking confirmation.</strong> The e-Transfer flow tracks a ticket hold while payment awaits admin confirmation. Admins record the transaction reference to finalize the booking; refund requests have their own review workflow.
       </div>
 
       <section>
-        <h2 class="doc-section-title">Where it is now</h2>
+        <h2 class="doc-section-title">Team results</h2>
         <ul class="doc-list">
           <li class="doc-list-item"><strong>200+ members</strong> in Calgary, grown with zero ad spend through organic Instagram and TikTok.</li>
           <li class="doc-list-item">Waitlists open in <strong>Toronto, Vancouver, and Chicago</strong>.</li>

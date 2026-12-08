@@ -86,7 +86,7 @@
         <h1 class="doc-title">Selected Work</h1>
         <p class="doc-subtitle">What I built, the decisions behind it, and what changed</p>
         <p class="doc-p" style="margin-bottom: 0;">
-          A few recent things I built and shipped. Written as short case studies, not resume bullets.
+          Production work at AMA, a product I co-founded, and an earlier backend project.
         </p>
       </section>
 
@@ -99,14 +99,13 @@
             <span class="project-tag">2022–Present // React MFE · AWS</span>
           </div>
           <p class="project-body">
-            AMA agents service memberships in an internal POS and billing platform: enrollment, coverage changes, cancellations, reinstatements. I rebuilt core servicing flows as a React micro-frontend and worked on the reliability layer underneath, while years of legacy records were consolidated into the new platform.
+            I built Omni-POS's first production micro-frontend, helped establish its MFE architecture, and rebuilt core membership servicing flows.
           </p>
           <ul class="doc-list">
-            <li class="doc-list-item"><strong>What I built:</strong> enrollment, cancellation and refund, coverage-change, and reinstatement flows, with invoice previews so staff see the outcome before committing.</li>
-            <li class="doc-list-item"><strong>Reliability layer:</strong> event-driven workflows with idempotency, retries, duplicate suppression, and a failure queue, so changes stay safe while records are mid-migration.</li>
-            <li class="doc-list-item"><strong>Migration compatibility:</strong> legacy-identifier lookup and preserved membership-number lineage kept old records searchable and correct.</li>
+            <li class="doc-list-item"><strong>Membership:</strong> enrollment, refunds, coverage changes, and reinstatement work across the UI, APIs, and event workflows.</li>
+            <li class="doc-list-item"><strong>Reliability:</strong> retry handling, duplicate suppression, and compatibility with migrated records.</li>
             <li class="doc-list-item"><strong>Scale:</strong> the platform supports <strong>~80K completed transactions/month</strong> across <strong>600+ active agents</strong>.</li>
-            <li class="doc-list-item"><strong>Platform:</strong> this MFE lives inside AMA's internal POS platform, where I also work on the shell, shared tooling, and delivery.</li>
+            <li class="doc-list-item"><strong>Developer tooling:</strong> designed the MFE repository template adopted across teams, implemented CI parallelization, and led Playwright integration testing.</li>
           </ul>
           <p class="cta-row">
             <span class="cta-label">Case studies:</span>
@@ -122,16 +121,16 @@
         <div class="project-item">
           <div class="project-head">
             <a class="retro-link" href="https://findnaseeb.com" target="_blank" rel="noopener">findnaseeb.com</a>
-            <span class="project-tag">2026 // Next.js · TypeScript · Technical Co-founder</span>
+            <span class="project-tag">2026 // Next.js · JavaScript · Co-founder</span>
           </div>
           <p class="project-body">
-            Most dating apps are built around swiping. We wanted to start somewhere else: getting people into the same room. findnaseeb is built around real events instead of swipe-style matching. I co-founded it with two other people (one engineer, one product/UX designer) and built the app.
+            I co-founded findnaseeb with an engineer and a product/UX designer. We run in-person matchmaking events for the Muslim community.
           </p>
           <ul class="doc-list">
-            <li class="doc-list-item"><strong>What I built:</strong> the web app, the APIs, the data model, and the invite workflow we use for each event.</li>
-            <li class="doc-list-item"><strong>Invite list:</strong> software uses profile and event context to draft a guest list. We always review it by hand before anything goes out.</li>
-            <li class="doc-list-item"><strong>A tradeoff I'd defend:</strong> small team, boring stack. Next.js and SQLite on a single box is easy to run and reason about. We'll move off SQLite when concurrency forces us to.</li>
-            <li class="doc-list-item"><strong>Where it's at:</strong> launched early 2026. 200+ members in Calgary, all from organic Instagram and TikTok. Waitlists open in Toronto, Vancouver, and Chicago.</li>
+            <li class="doc-list-item"><strong>My contribution:</strong> work across the app, APIs, data model, and invitation tools.</li>
+            <li class="doc-list-item"><strong>Event operations:</strong> manual guest selection, Interac e-Transfer payments, booking and refund administration, scheduled reminders, and feedback review.</li>
+            <li class="doc-list-item"><strong>Stack:</strong> Next.js, JavaScript, and SQLite.</li>
+            <li class="doc-list-item"><strong>Team result:</strong> 200+ members in Calgary through organic social, with waitlists in Toronto, Vancouver, and Chicago.</li>
           </ul>
           <p class="cta-row">
             <a class="cta-link" href="./casestudy-naseeb.html">Case study →</a>
@@ -146,15 +145,12 @@
         <div class="project-item">
           <div class="project-head">
             <span>Liveworks Hospitality Marketplace</span>
-            <span class="project-tag">2024 // Node + PostgreSQL + AWS</span>
+            <span class="project-tag">2024 // Node.js + PostgreSQL + AWS</span>
           </div>
-          <p class="project-body">
-            An early backend project for a hospitality staffing marketplace, and my first substantial exposure to marketplace logic beyond CRUD: job routing, payment flows, and internal tools for messy operational edge cases.
-          </p>
           <ul class="doc-list">
-            <li class="doc-list-item"><strong>What I built:</strong> backend features for job routing, Stripe payment flows, and admin tooling.</li>
-            <li class="doc-list-item"><strong>The hard part:</strong> marketplace payments. Money moving between two sides means edge cases everywhere: refunds, no-shows, disputes. Most of the useful learning was in the unhappy paths.</li>
-            <li class="doc-list-item"><strong>Stack:</strong> Node.js, PostgreSQL, AWS, Stripe.</li>
+            <li class="doc-list-item">Backend development for a hospitality staffing marketplace.</li>
+            <li class="doc-list-item">Developed job routing, Stripe payment workflows and internal admin tooling.</li>
+            <li class="doc-list-item">Designed workflows for refunds, no-shows and disputes.</li>
           </ul>
         </div>
 

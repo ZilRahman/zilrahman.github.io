@@ -301,7 +301,7 @@ function showBootSplash() {
     alreadyBooted = false;
   }
 
-  if (alreadyBooted) {
+  if (alreadyBooted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
 
@@ -336,7 +336,7 @@ function showBootSplash() {
     setTimeout(() => boot.remove(), 700);
   };
 
-  setTimeout(dismiss, 2400);
+  setTimeout(dismiss, 800);
   boot.addEventListener("click", dismiss);
 }
 
